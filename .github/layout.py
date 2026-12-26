@@ -45,18 +45,21 @@ def place(parent, source, x, y, width):
 def compose(mobile):
     width = 420 if mobile else 860
     root = ET.Element("svg", width=str(width))
+    # The upstream SVG includes extra trophies outside its visible viewBox.
+    featured = list(trophies)[:6]
     if mobile:
         y = place(root, stats, 0, 0, width)
         y += place(root, languages, 25, y, 370)
-        rows = [list(trophies)[:4], list(trophies)[4:]]
+        rows = [featured[:3], featured[3:]]
     else:
         lang_height = place(root, languages, 520, 0, 340)
         stats_height = round(520 * int(stats.get("height")) / int(stats.get("width")))
         y = max(lang_height, stats_height)
         place(root, stats, 0, (y - stats_height) // 2, 520)
-        rows = [list(trophies)]
+        rows = [featured]
 
-    size, gap = (99, 8) if mobile else (110, 15)
+    size, gap = (134, 9) if mobile else (130, 16)
+    assert all(len(row) * (size + gap) - gap <= width for row in rows)
     for row in rows:
         if not row:
             continue
