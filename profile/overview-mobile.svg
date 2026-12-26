@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="757" viewBox="0 0 420 757"><svg width="420" height="175" viewBox="0 0 467 195" fill="none" role="img" aria-labelledby="descId" x="0" y="0">
         <title id="titleId">UserPvp. 的 GitHub 统计数据, Rank: C+</title>
-        <desc id="descId">获标星数: 10, 累计提交总数  (去年) : 27, 发起的 PR 总数: 16, 提出的 issue 总数: 1, 贡献的项目数（去年）: 3</desc>
+        <desc id="descId">获标星数: 10, 累计提交总数  (去年) : 30, 发起的 PR 总数: 16, 提出的 issue 总数: 1, 贡献的项目数（去年）: 3</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -64,7 +64,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 216.43846838655656;
+        stroke-dashoffset: 216.1165252663453;
       }
     }
   
@@ -142,7 +142,7 @@
     </svg>
   
       <text class="stat  bold" x="25" y="12.5">累计提交总数 (去年):</text>
-      <text class="stat  bold" x="174.01" y="12.5" data-testid="commits">27</text>
+      <text class="stat  bold" x="174.01" y="12.5" data-testid="commits">30</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
@@ -502,7 +502,7 @@ Created by potrace 1.15, written by Peter Selinger 2001-2017
   
           <text x="50%" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="13" fill="#000">Commits</text>
           <text x="50%" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10.5" fill="#666">Hyper Committer</text>
-          <text x="50%" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10" fill="#666">207pt</text>
+          <text x="50%" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10" fill="#666">210pt</text>
           
     <style>
     @keyframes CommitsRankAnimation {
@@ -510,7 +510,7 @@ Created by potrace 1.15, written by Peter Selinger 2001-2017
         width: 0px;
       }
       to {
-        width: 1.87px;
+        width: 2.67px;
       }
     }
     #Commits-rank-progress{
