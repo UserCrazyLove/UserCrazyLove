@@ -1,0 +1,68 @@
+name: Update profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/profile.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "23 0 * * *" # 北京时间每天 08:23
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: 生成 GitHub 统计
+        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&locale=cn&theme=transparent&hide_border=true&show_icons=true
+          path: profile/stats.svg
+          fail_on_error: "true"
+
+      - name: 生成常用语言
+        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&locale=cn&theme=transparent&hide_border=true&layout=compact&langs_count=12
+          path: profile/top-langs.svg
+          fail_on_error: "true"
+
+      - name: 生成奖杯
+        uses: soulteary/github-profile-trophy-action@75b2f7c6a6754a6d4cbfc0b179c97f124a540dcb # v1.2.1
+        with:
+          options: username=${{ github.repository_owner }}&row=1&column=7&margin-w=15&no-bg=true
+          path: profile/trophy.svg
+
+      - name: 生成深浅两套贡献图动画
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile/snake.svg?color_snake=#7654e8&color_dots=#ebeff6,#aceee1,#59cebf,#209d98,#156477
+            profile/snake-dark.svg?palette=github-dark&color_snake=#ffb27e&color_dots=#192434,#20475d,#267c8b,#42bdb3,#89f5ce
+
+      - name: 保存有变化的卡片
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- profile/stats.svg profile/top-langs.svg profile/trophy.svg profile/snake{,-dark}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "刷新个人主页卡片"
+          gh auth setup-git
+          git push origin HEAD:main
