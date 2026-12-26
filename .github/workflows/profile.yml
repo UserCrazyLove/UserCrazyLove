@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/profile.yml
+      - .github/layout.py
   workflow_dispatch:
   schedule:
     - cron: "23 0 * * *" # 北京时间每天 08:23
@@ -55,11 +56,14 @@ jobs:
             profile/snake.svg?color_snake=#7654e8&color_dots=#ebeff6,#aceee1,#59cebf,#209d98,#156477
             profile/snake-dark.svg?palette=github-dark&color_snake=#ffb27e&color_dots=#192434,#20475d,#267c8b,#42bdb3,#89f5ce
 
+      - name: 生成桌面和手机排版
+        run: python3 .github/layout.py
+
       - name: 保存有变化的卡片
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- profile/stats.svg profile/top-langs.svg profile/trophy.svg profile/snake{,-dark}.svg
+          git add -- profile/stats.svg profile/top-langs.svg profile/trophy.svg profile/snake{,-dark}.svg profile/overview{,-mobile}.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
