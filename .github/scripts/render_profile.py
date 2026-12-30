@@ -12,9 +12,11 @@ USERNAME = os.environ.get("PROFILE_USERNAME", "UserCrazyLove")
 DISPLAY_NAME = os.environ.get("PROFILE_DISPLAY_NAME", "UserPvp")
 SUBTITLE = "Android Kernel · Reverse Engineering · AI Tooling"
 TERMINAL_CMD = "whoami"
-TERMINAL_OUT = "OnePlus 13 Linux 7.3 · KernelSU · Xposed · Agents"
+TERMINAL_OUT = "OP13 Linux 7.3 · KernelSU · Xposed · Rust · Agents"
 HEADER_TAG = "sm8750 · linux 7.3 · re"
-STACK_TAGS = ["Kotlin", "C / Shell", "JavaScript", "Python", "Cloudflare"]
+STACK_TAGS = ["Kotlin", "Rust", "C / Shell", "JavaScript", "Python"]
+CONTACT_TG = "@vipdog69"
+CONTACT_EMAIL = "bu1337shi@gmail.com"
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -107,6 +109,7 @@ LANG_PALETTE = {
     "C": ("#8b949e", "#57606a"),
     "Python": ("#58a6ff", "#0969da"),
     "Kotlin": ("#bc8cff", "#8250df"),
+    "Rust": ("#e59872", "#b3592d"),
     "TypeScript": ("#56a5eb", "#1f6feb"),
     "PowerShell": ("#79c0ff", "#0550ae"),
     "CSS": ("#a371f7", "#6639ba"),
@@ -206,7 +209,7 @@ def format_num(n: int) -> str:
 
 def render_svg(stats: dict, mode: str) -> str:
     t = THEMES[mode]
-    w, h = 760, 292
+    w, h = 760, 326
     font_sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif"
     font_mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
@@ -358,6 +361,21 @@ def render_svg(stats: dict, mode: str) -> str:
       {''.join(bar_segments)}
     </g>
     {''.join(legend_svg)}
+
+    <!-- Minimal contact status bar -->
+    <rect x="0" y="290" width="{w}" height="36" fill="{t["bar_bg"]}"/>
+    <line x1="0" y1="290.5" x2="{w}" y2="290.5" stroke="{t["divider"]}" stroke-width="1"/>
+    <g transform="translate(28, 302.5)" stroke="{t["accent"]}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M10.5 1.2L1.1 4.9L4.7 6.4L9.3 2.7L6.0 7.4L6.0 10.2L7.8 8.3L9.7 9.6L10.5 1.2Z"/>
+    </g>
+    <text x="44" y="311.8" font-family="{font_mono}" font-size="11" fill="{t["text"]}">{escape(CONTACT_TG)}</text>
+    <text x="115" y="311.8" font-family="{font_mono}" font-size="11" fill="{t["subtle"]}">·</text>
+    <g transform="translate(131, 303.2)" stroke="{t["accent"]}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="0.8" y="0.8" width="11.4" height="8.4" rx="1.6"/>
+      <path d="M1.4 1.8L6.5 5.6L11.6 1.8"/>
+    </g>
+    <text x="149" y="311.8" font-family="{font_mono}" font-size="11" fill="{t["text"]}">{escape(CONTACT_EMAIL)}</text>
+    <text x="732" y="311.8" text-anchor="end" font-family="{font_mono}" font-size="10.8" fill="{t["subtle"]}">github.com/{escape(USERNAME)}</text>
   </g>
 
   <!-- Crisp outer hairline border -->
