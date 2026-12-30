@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://t.me/vipdog69"><code>TG · @vipdog69</code></a>
   &nbsp;·&nbsp;
-  <a href="mailto:bu1337shi@gmail.com"><code>Gmail · bu1337shi@gmail.com</code></a>
+  <a href="mailto:bushiawa@gmail.com"><code>Gmail · bushiawa@gmail.com</code></a>
 </p>
 
 <picture>

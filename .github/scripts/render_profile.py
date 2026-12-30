@@ -16,7 +16,7 @@ TERMINAL_OUT = "OP13 Linux 7.3 · KernelSU · Xposed · Rust · Agents"
 HEADER_TAG = "sm8750 · linux 7.3 · re"
 STACK_TAGS = ["Kotlin", "Rust", "C / Shell", "JavaScript", "Python"]
 CONTACT_TG = "@vipdog69"
-CONTACT_EMAIL = "bu1337shi@gmail.com"
+CONTACT_EMAIL = "bushiawa@gmail.com"
 
 GRAPHQL_QUERY = """
 query($login: String!) {
